@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Teacher Login | Class Management System</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Shared CSS -->
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<main class="register-page teacher-login-page">
+
+    <!-- Background Bubbles -->
+    <div class="bg-bubble bubble-1"></div>
+    <div class="bg-bubble bubble-2"></div>
+    <div class="bg-bubble bubble-3"></div>
+    <div class="bg-bubble bubble-4"></div>
+    <div class="bg-bubble bubble-5"></div>
+
+
+    <!-- Header -->
+    <header class="register-header teacher-login-header">
+
+        <div class="platform-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            &nbsp; Class Management System
+        </div>
+
+        <h1>Welcome Back, Teacher</h1>
+
+        <p>
+            Sign in to manage your classes, students and attendance.
+        </p>
+
+    </header>
+
+
+    <!-- Login Card -->
+    <section class="register-card teacher-theme teacher-login-card">
+
+        <!-- Teacher Icon -->
+        <div class="teacher-login-icon">
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+
+    <div class="teacher-login-title">
+        <h2>Teacher Login</h2>
+
+        <p>
+            Enter your credentials to access your dashboard.
+        </p>
+    </div>
+    <div id="teacherLoginError" role="alert" style="display:none;color:#b42318;background:#fff0f0;padding:10px 12px;border-radius:8px;margin:12px 0;"></div>
+    <form action="teacher_login.php" method="POST" id="teacherLoginForm">
+            <!-- Email or Employee ID -->
+            <div class="form-group">
+
+                <label for="loginId">
+                    Email Address or Employee ID
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="loginId"
+                        name="loginId"
+                        placeholder="Enter email or employee ID"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+
+                <label for="loginPassword">
+                    Password
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-toggle-password="loginPassword"
+                        aria-label="Show password"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Remember Me and Forgot Password -->
+            <div class="teacher-login-options">
+
+                <label class="teacher-remember">
+
+                    <input
+                        type="checkbox"
+                        id="rememberMe"
+                        name="rememberMe"
+                    >
+
+                    <span>Remember me</span>
+
+                </label>
+
+                <a href="#" id="forgotPasswordLink">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+
+            <!-- Error Message -->
+            <div
+                id="teacherLoginMessage"
+                class="teacher-login-message"
+                role="alert"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- Login Button -->
+            <button
+                type="submit"
+                class="register-submit teacher-login-submit"
+            >
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                <span>Sign In</span>
+
+            </button>
+
+        </form>
+
+
+        <!-- Registration Link -->
+        <div class="already-account teacher-login-register">Your Login ID and password are provided by the Administrator.</div>
+
+    </section>
+
+
+    <!-- Back Link -->
+    <div class="register-back teacher-login-back">
+
+        <a href="../index.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Role Selection
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- Shared JavaScript -->
+<script src="../js/script.js"></script>
+
+<script>
+(function () {
+  const code = new URLSearchParams(window.location.search).get("error");
+  const box = document.getElementById("teacherLoginError");
+  if (!box || !code) return;
+  box.textContent = code === "empty" ? "Please enter your email/employee ID and password." : "Invalid email/employee ID or password.";
+  box.style.display = "block";
+})();
+</script>
+</body>
+
+</html>

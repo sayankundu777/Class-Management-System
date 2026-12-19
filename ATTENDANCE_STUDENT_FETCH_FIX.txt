@@ -1,0 +1,19 @@
+ATTENDANCE STUDENT FETCH FIX
+
+What changed:
+1. Admin > Manage Students now stores each student's Stream in class_management.students.
+2. A safe additive check adds the Stream column only if it does not already exist. Existing student rows and other columns are preserved.
+3. Teacher > Attendance reads student records from class_management (the same database used by student login/admin student management).
+4. Attendance records and subject catalog are handled through teacher_classs_management, independent of which database the teacher account used to log in from.
+5. Semester labels such as 1, 1st, and 1st Semester are normalized when looking up subjects.
+
+IMPORTANT SETUP:
+- Replace the existing project files with this ZIP's project contents.
+- No SQL dump import is required. Do NOT import any database SQL file for this fix.
+- Open Admin > Manage Students and EDIT each existing student who should appear in attendance. Select the correct Stream (BCA/BBA/B.Tech), Semester, and Section, then save.
+- Newly added students must have Stream selected.
+- Teacher Attendance filters must match the student's Stream, Semester, and Section.
+
+Database changes are additive only: one nullable `stream` column is added to class_management.students if missing. No tables or records are dropped.
+
+Validation performed: PHP syntax checks passed for admin/manage_students.php and teacher/attendance.php. Live WAMP/MySQL attendance flow was not available for testing in this environment.

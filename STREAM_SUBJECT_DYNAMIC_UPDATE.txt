@@ -1,0 +1,22 @@
+CLASSHUB - STREAM-WISE DYNAMIC SUBJECT UPDATE
+
+What changed:
+1. Admin > Manage Subjects now requires Stream and Semester when adding/editing a subject.
+2. Admin > Manage Classes subject fields are dropdowns populated from active subjects in admin_class_management.subjects.
+3. Admin class subject options are filtered by the selected Stream AND Semester on both Add and Edit forms.
+4. Teacher > Assignments & Notes subject dropdowns now filter by the selected Stream AND Semester.
+5. Existing class, student, teacher and result records are not deleted or migrated.
+
+IMPORTANT FIRST-TIME SETUP:
+- No new database is required and do not import any SQL dump.
+- The existing admin_class_management.subjects table already contains stream and semester columns in the supplied schema.
+- Existing subject rows with NULL/blank Stream or Semester will not appear in dynamic dropdowns until an Admin edits them in Manage Subjects and assigns the correct Stream and Semester.
+- Set each subject's correct Stream (BCA/BBA/B.Tech/MCA) and Semester (1-8) before creating classes.
+- Only active subjects are shown in the class dropdown.
+
+Files updated:
+admin/manage_subjects.php
+admin/manage_classes.php
+js/script.js
+
+No existing database is dropped or recreated by this update.

@@ -1,0 +1,16 @@
+STUDENT MODULE INTEGRATION FIX
+==============================
+
+Updated student academic pages to read academic records from teacher_classs_management,
+where the Teacher/Admin academic modules store classes, attendance, grades and assignments.
+
+- Student identity/profile/login remains in class_management.
+- My Classes matches classes by Stream + Semester + Section.
+- Attendance reads teacher_classs_management.attendance by student ID and academic group.
+- Grades reads teacher_classs_management.grades by student ID and academic group.
+- Assignments reads teacher_classs_management.assignments/classes and keeps student submissions
+  in class_management.submissions.
+- A missing students.stream column is added safely as a nullable column; existing data is preserved.
+- Student Profile no longer displays or processes Change Password.
+
+No database is dropped, reset, or imported. Existing data is preserved.

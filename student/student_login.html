@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Class Management System</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <main class="register-page student-login-page">
+
+        <!-- Background Bubbles -->
+        <div class="bg-bubble bubble-1"></div>
+        <div class="bg-bubble bubble-2"></div>
+        <div class="bg-bubble bubble-3"></div>
+        <div class="bg-bubble bubble-4"></div>
+        <div class="bg-bubble bubble-5"></div>
+
+        <!-- Header -->
+        <header class="register-header student-login-header">
+
+            <div class="platform-badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                &nbsp; Class Management System
+            </div>
+
+            <h1>Welcome Back, Student</h1>
+
+            <p>
+                Sign in to access your classes, attendance and grades.
+            </p>
+
+        </header>
+
+        <!-- Login Card -->
+        <section class="register-card student-theme student-login-card">
+
+            <!-- Student Icon -->
+            <div class="student-login-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+
+            <div class="student-login-title">
+                <h2>Student Login</h2>
+
+                <p>
+                    Enter your credentials to access your dashboard.
+                </p>
+            </div>
+
+            <div id="studentLoginError" role="alert" style="display:none;color:#b42318;background:#fff0f0;padding:10px 12px;border-radius:8px;margin:12px 0;"></div>
+
+            <form action="student_login.php" method="POST" id="studentLoginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email" id="email" name="email" placeholder="Enter your email address"
+                            autocomplete="username" required>
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+
+                        <button type="button" class="password-toggle" data-toggle-password="password"
+                            aria-label="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="register-submit student-login-submit">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    <span>Sign In</span>
+
+                </button>
+
+            </form>
+
+            <!-- Registration Link -->
+            <div class="already-account student-login-register">Your Login ID and password are provided by the Administrator.</div>
+
+        </section>
+
+        <!-- Back Link -->
+        <div class="register-back student-login-back">
+
+            <a href="../index.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Role Selection
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Shared JavaScript -->
+    <script src="../js/script.js"></script>
+
+<script>
+(function () {
+  const code = new URLSearchParams(window.location.search).get("error");
+  const box = document.getElementById("studentLoginError");
+  if (!box || !code) return;
+  box.textContent = code === "empty" ? "Please enter your email and password." : "Invalid email or password.";
+  box.style.display = "block";
+})();
+</script>
+</body>
+
+</html>

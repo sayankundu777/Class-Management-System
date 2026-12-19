@@ -1,0 +1,16 @@
+ADMIN SUBJECT DROPDOWN FIX
+
+The Admin Manage Classes page now reads active subjects directly from both:
+1. teacher_classs_management.subjects (the existing full subject catalogue)
+2. admin_class_management.subjects (Admin-added subjects)
+
+The dropdown merges both sources without duplicate name + stream + semester entries.
+The Add Class server-side validation checks the same merged catalogue.
+
+No SQL import, database deletion, table drop, or database recreation is required.
+All existing databases and records are preserved.
+
+After replacing the project files, open Admin > Manage Classes, hard-refresh the page (Ctrl+F5),
+then choose BCA and 1st Semester. The existing BCA 1st Semester subjects should appear.
+If they still do not appear, verify that the WAMP database connection names in admin/admin_db.php
+match the actual database names and that teacher_classs_management.subjects contains active rows.

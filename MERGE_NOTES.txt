@@ -1,0 +1,45 @@
+CLASSHUB - MERGED PHP/WAMP PROJECT
+==================================
+
+INSTALL FOLDER
+1. Extract this folder to: D:\wamp64\www\ClassHub_Integrated
+2. Open: http://localhost/ClassHub_Integrated/
+
+DATABASE MAPPING (KEEP THESE NAMES EXACTLY)
+- admin_class_management  <- database/admin_class_management.sql
+- class_management        <- database/class_management.sql
+- teacher_classs_management <- database/teacher_classs_management.sql
+
+PHP CONNECTIONS
+- db.php and Student portal: class_management
+- admin/admin_db.php: all three databases (Admin, Student, Teacher)
+- teacher_db.php and teacher/db.php: teacher_classs_management
+- Admin manage_students.php: class_management
+- Admin manage_teachers.php: teacher_classs_management
+
+IMPORTANT DATABASE SAFETY
+- These are the original SQL exports from the uploaded project. They contain DROP TABLE statements.
+- NEVER import them into a database that already contains data unless you have first made a complete export backup and intentionally want to replace those tables.
+- Safest first test: create three NEW empty databases with the exact names above, then import the matching SQL file into each one.
+- If those database names already exist with your real data, do NOT import these SQL files. The application can use the existing databases directly.
+- Do not rename a database unless every PHP connection is changed consistently.
+
+ACCOUNT CONTROL
+- Admin creates Student and Teacher accounts from Admin > Manage Students / Manage Teachers.
+- Student login uses email + password. Teacher login uses email or Employee ID + password.
+- Admin > Login Credentials can reset existing Student and Teacher passwords.
+- Passwords are stored using PHP password_hash().
+- Student/Teacher self-registration entry points are disabled in the merged app.
+
+FIRST RUN CHECKLIST
+1. Start Apache and MySQL in WAMP.
+2. Confirm MySQL username/password in db.php and admin/admin_db.php (default in this project: root with blank password).
+3. Confirm all three database names exist and tables were imported only into empty databases.
+4. Visit /admin/test_connections.php to test the three DB connections.
+5. Then test Admin login, create one test Student and Teacher, and verify each login.
+6. Keep a backup before using real student/teacher data.
+
+VALIDATION NOTES
+- All PHP files passed PHP CLI syntax lint at packaging time.
+- PHP syntax lint does not prove database compatibility or successful login on your local WAMP.
+- A live MySQL/WAMP runtime test could not be performed in this environment.

@@ -1,0 +1,7 @@
+admin--
+- Email: admin@gmail.com
+- Password: Admin@123
+sneha123@gmail.com
+sneha@123
+sayan.test@gmail.com
+Test@12345

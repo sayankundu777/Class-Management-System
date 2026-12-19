@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Class Management System</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="landing-page">
+        <!-- Floating Background Elements -->
+<div class="bg-bubble bubble-1"></div>
+<div class="bg-bubble bubble-2"></div>
+<div class="bg-bubble bubble-3"></div>
+<div class="bg-bubble bubble-4"></div>
+<div class="bg-bubble bubble-5"></div>
+
+<div class="bg-logo logo-book">
+    <i class="fa-solid fa-book"></i>
+</div>
+
+<div class="bg-logo logo-cap">
+    <i class="fa-solid fa-graduation-cap"></i>
+</div>
+
+<div class="bg-logo logo-pen">
+    <i class="fa-solid fa-pen"></i>
+</div>
+
+<div class="bg-logo logo-laptop">
+    <i class="fa-solid fa-laptop"></i>
+</div>
+
+
+        <!-- Header -->
+        <section class="landing-header">
+
+            <div class="platform-badge">
+                Smart Academic Management Platform
+            </div>
+
+            <h1>Class Management System</h1>
+
+            <p>
+                Manage Classes, Students, Teachers and Academic
+                <br>
+                Activities Easily
+            </p>
+
+        </section>
+
+
+        <!-- Login Section -->
+        <section class="login-section">
+
+            <div class="section-title">
+                <span></span>
+                <h2>SELECT LOGIN TYPE</h2>
+                <span></span>
+            </div>
+
+
+            <!-- Login Cards -->
+            <div class="login-cards">
+
+                <!-- Teacher -->
+                <div class="login-card teacher-card">
+
+                    <div class="login-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <h3>Teacher Login</h3>
+
+                    <p>
+                        Login to manage classes,
+                        attendance, assignments and
+                        students
+                    </p>
+
+                    <a href="teacher/teacher_login.html"
+                       class="login-button">
+                        Login as Teacher
+                    </a>
+
+                </div>
+
+
+                <!-- Student -->
+                <div class="login-card student-card">
+
+                    <div class="login-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <h3>Student Login</h3>
+
+                    <p>
+                        Login to view classes,
+                        attendance, assignments
+                        and results
+                    </p>
+
+                    <a href="student/student_login.html"
+                       class="login-button">
+                        Login as Student
+                    </a>
+
+                </div>
+
+
+                <!-- Admin -->
+                <div class="login-card admin-card">
+
+                    <div class="login-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h3>Admin Login</h3>
+
+                    <p>
+                        Login to manage the entire
+                        class management system
+                    </p>
+
+                    <a href="admin/admin_login.php"
+                       class="login-button">
+                        Login as Admin
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Account Provisioning Notice -->
+        <section class="register-section">
+            <p>Student and Teacher accounts are created by the Administrator.</p>
+        </section>
+
+
+       
+
+    </main>
+
+
+    <!-- Shared JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
